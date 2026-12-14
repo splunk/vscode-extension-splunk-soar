@@ -4,7 +4,8 @@ out/**
 node_modules/**
 src/**
 .gitignore
-.yarnrc
+package-lock.json
+scripts/**
 webpack.config.js
 vsc-extension-quickstart.md
 **/tsconfig.json

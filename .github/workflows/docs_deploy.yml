@@ -27,25 +27,17 @@ jobs:
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
-      - name: Install Corepack
-        run: |
-          npm install --global --force corepack@0.36.0 --registry https://registry.npmjs.org
-          corepack enable
-      - name: Verify Yarn lockfile registries
-        run: |
-          if grep 'resolved "https://' yarn.lock docs/yarn.lock | grep -v 'resolved "https://registry.yarnpkg.com/'; then
-            echo "All Yarn dependencies must resolve from registry.yarnpkg.com."
-            exit 1
-          fi
+      - name: Verify lockfile registries
+        run: node scripts/check-lockfile-registries.cjs
       - name: Install dependencies
         working-directory: docs
-        run: yarn install --frozen-lockfile --registry https://registry.yarnpkg.com
+        run: npm ci --no-audit --registry https://registry.npmjs.org
       - name: Audit dependencies
         working-directory: docs
-        run: yarn audit --registry https://registry.yarnpkg.com
+        run: npm audit --registry https://registry.npmjs.org
       - name: Build website
         working-directory: docs
-        run: yarn build
+        run: npm run build
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0

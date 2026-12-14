@@ -119,11 +119,9 @@ Execution logs can be displayed by:
 
 - VS Code 1.101 or newer
 - Node.js 26.13.1 (the repository includes an `.nvmrc`)
-- Yarn 1.22.22
+- npm 11.20.0, bundled with the pinned Node.js version
 
-Node.js 26 requires installing Corepack separately; the command below installs the pinned version used by CI.
-
-This repository uses Yarn exclusively. Do not use npm to install or update dependencies; the root extension and the documentation site each have their own `yarn.lock`.
+The extension and documentation site each have their own `package-lock.json`. Run npm commands from the project you are working on.
 
 ### Set up the repository
 
@@ -131,9 +129,7 @@ This repository uses Yarn exclusively. Do not use npm to install or update depen
 git clone https://github.com/splunk/vscode-extension-splunk-soar.git
 cd vscode-extension-splunk-soar
 nvm use
-npm install --global corepack@0.36.0
-corepack enable
-yarn install --frozen-lockfile
+npm ci
 code .
 ```
 
@@ -142,7 +138,7 @@ If the requested Node.js version is not installed yet, run `nvm install` before 
 ### Inner development loop
 
 1. Open **Run and Debug** in VS Code and start the **Run Extension** configuration, or press `F5`.
-2. The default `yarn: watch` task starts webpack in watch mode and opens an Extension Development Host window with a temporary VS Code profile.
+2. VS Code starts webpack through the default `npm: watch` task and opens an Extension Development Host with a temporary profile.
 3. Exercise the change in the Extension Development Host. Open the Splunk SOAR view or invoke a contributed command to activate the extension.
 4. After changing extension or webview source code, wait for webpack to finish rebuilding, then run **Developer: Reload Window** in the Extension Development Host to load the new bundles.
 5. Set breakpoints in `src/` and inspect extension-host output in the Debug Console. Webview code is bundled from `app/src/` into `app/build/`.
@@ -155,19 +151,19 @@ Run these before opening a pull request:
 
 ```bash
 # Type-check the extension without emitting JavaScript
-yarn check-types
+npm run check-types
 
 # Lint extension and webview sources
-yarn lint
+npm run lint
 
 # Create development bundles once, without watch mode
-yarn compile
+npm run compile
 
 # Create optimized production bundles
-yarn package
+npm run package
 
 # Build the same VSIX artifact produced by CI
-yarn vsce package --out vscode-splunk-soar.vsix
+npm exec --no -- vsce package --out vscode-splunk-soar.vsix
 ```
 
 The current lint configuration reports an existing warning backlog but should complete with zero errors. Webpack also reports bundle-size recommendations for the webviews; these warnings do not fail the build.
@@ -180,28 +176,28 @@ Run dependency commands from the directory whose manifest is being updated:
 
 ```bash
 # Runtime dependency
-yarn add <package>
+npm install <package>
 
 # Development dependency
-yarn add --dev <package>
+npm install --save-dev <package>
 
 # Remove a dependency
-yarn remove <package>
+npm uninstall <package>
 ```
 
-Commit both the affected `package.json` and its `yarn.lock`. Verify the resulting graph with `yarn install --frozen-lockfile` and `yarn audit`.
+Commit both the affected `package.json` and its `package-lock.json`. Verify the resulting graph with `npm ci` and `npm audit`.
 
 ### Documentation site
 
-The Docusaurus site is an independent Yarn project under `docs/`:
+The Docusaurus site is an independent npm project under `docs/`:
 
 ```bash
 cd docs
-yarn install --frozen-lockfile
-yarn start
+npm ci
+npm start
 ```
 
-The development server is available at [http://localhost:3000](http://localhost:3000). Run `yarn build` from `docs/` to verify a production documentation build.
+The development server is available at [http://localhost:3000](http://localhost:3000). Run `npm run build` from `docs/` to verify a production documentation build.
 
 ## Documentation
 
