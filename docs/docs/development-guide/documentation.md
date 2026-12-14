@@ -8,19 +8,20 @@ The documentation is hosted in the `docs/` subfolder. All subsequent commands as
 
 ### Run the development server
 ```
-yarn start
+npm ci
+npm start
 ```
 
 The development server will start on [http://localhost:3000](http://localhost:3000)
 
 ### Create a production bundle
 ```
-yarn run build
+npm run build
 ```
 
 ### Review the production bundle
 ```
-yarn run serve
+npm run serve
 ```
 
 ### Deploying

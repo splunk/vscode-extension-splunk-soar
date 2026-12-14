@@ -26,24 +26,16 @@ jobs:
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
-      - name: Install Corepack
-        run: |
-          npm install --global --force corepack@0.36.0 --registry https://registry.npmjs.org
-          corepack enable
-      - name: Verify Yarn lockfile registries
-        run: |
-          if grep 'resolved "https://' yarn.lock docs/yarn.lock | grep -v 'resolved "https://registry.yarnpkg.com/'; then
-            echo "All Yarn dependencies must resolve from registry.yarnpkg.com."
-            exit 1
-          fi
+      - name: Verify lockfile registries
+        run: node scripts/check-lockfile-registries.cjs
       - name: Install dependencies
-        run: yarn install --frozen-lockfile --registry https://registry.yarnpkg.com
+        run: npm ci --no-audit --registry https://registry.npmjs.org
       - name: Lint
-        run: yarn lint
+        run: npm run lint
       - name: Audit dependencies
-        run: yarn audit --registry https://registry.yarnpkg.com
+        run: npm audit --registry https://registry.npmjs.org
       - name: Build VSIX
-        run: yarn vsce package --out vscode-splunk-soar.vsix
+        run: npm exec --no -- vsce package --out vscode-splunk-soar.vsix
       - name: Upload VSIX
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -64,16 +56,14 @@ jobs:
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
-      - name: Install Corepack
-        run: |
-          npm install --global --force corepack@0.36.0 --registry https://registry.npmjs.org
-          corepack enable
+      - name: Verify lockfile registries
+        run: node ../scripts/check-lockfile-registries.cjs
       - name: Install dependencies
-        run: yarn install --frozen-lockfile --registry https://registry.yarnpkg.com
+        run: npm ci --no-audit --registry https://registry.npmjs.org
       - name: Audit dependencies
-        run: yarn audit --registry https://registry.yarnpkg.com
+        run: npm audit --registry https://registry.npmjs.org
       - name: Build documentation
-        run: yarn build
+        run: npm run build
 
   publish:
     runs-on: ubuntu-24.04
@@ -88,18 +78,8 @@ jobs:
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
-      - name: Install Corepack
-        run: |
-          npm install --global --force corepack@0.36.0 --registry https://registry.npmjs.org
-          corepack enable
-      - name: Verify Yarn lockfile registries
-        run: |
-          if grep 'resolved "https://' yarn.lock docs/yarn.lock | grep -v 'resolved "https://registry.yarnpkg.com/'; then
-            echo "All Yarn dependencies must resolve from registry.yarnpkg.com."
-            exit 1
-          fi
       - name: Install dependencies
-        run: yarn install --frozen-lockfile --registry https://registry.yarnpkg.com
+        run: npm ci --no-audit --registry https://registry.npmjs.org
       - name: Download VSIX
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
@@ -110,6 +90,6 @@ jobs:
           artifacts: vscode-splunk-soar.vsix
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish to Visual Studio Marketplace
-        run: yarn vsce publish --packagePath vscode-splunk-soar.vsix
+        run: npm exec --no -- vsce publish --packagePath vscode-splunk-soar.vsix
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
