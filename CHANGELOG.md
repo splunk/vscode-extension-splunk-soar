@@ -6,9 +6,12 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [0.0.37] - 2026-12-14
+
 ### Fixed
 
 - Update Axios, form-data, and tar to address dependency vulnerabilities.
+- Check that the release tag matches the packaged extension version before publishing.
 
 ### Changed
 
