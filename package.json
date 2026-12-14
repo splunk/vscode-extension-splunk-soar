@@ -1169,17 +1169,8 @@
 		"tar": "^8.0.2"
 	},
 	"overrides": {
-		"diff": "^8.0.3",
-		"baseline-browser-mapping": "^2.11.0",
-		"browserslist": "^4.28.7",
-		"brace-expansion@1": "^1.1.18",
-		"brace-expansion@2": "^2.1.4",
-		"brace-expansion@5": "^5.0.9",
 		"@vscode/vsce": {
 			"minimatch": "11.0.13"
-		},
-		"fast-uri": "^3.1.9",
-		"js-yaml": "^4.3.2",
-		"qs": "^6.16.1"
+		}
 	}
 }
