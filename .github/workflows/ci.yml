@@ -36,6 +36,15 @@ jobs:
         run: npm audit --registry https://registry.npmjs.org
       - name: Build VSIX
         run: npm exec --no -- vsce package --out vscode-splunk-soar.vsix
+      - name: Verify VSIX version matches release tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          version=$(unzip -p vscode-splunk-soar.vsix extension/package.json | node -p 'JSON.parse(require("node:fs").readFileSync(0, "utf8")).version')
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Release tag $GITHUB_REF_NAME does not match the VSIX version $version."
+            exit 1
+          fi
       - name: Upload VSIX
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
