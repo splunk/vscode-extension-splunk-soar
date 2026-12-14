@@ -6,6 +6,10 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+### Fixed
+
+- Update Axios, form-data, and tar to address dependency vulnerabilities.
+
 ## [0.0.35] - 2026-11-19
 
 ### Fixed
