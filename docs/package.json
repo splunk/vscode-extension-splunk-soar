@@ -2,7 +2,7 @@
   "name": "vscode-extension-splunk-soar-docs",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "npm@11.20.0",
+  "packageManager": "npm@11.21.3",
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
@@ -44,7 +44,7 @@
     ]
   },
   "engines": {
-    "node": "^26.13.1"
+    "node": "^24.24.0"
   },
   "overrides": {
     "copy-webpack-plugin": "^14.0.0",

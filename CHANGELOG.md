@@ -13,6 +13,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 ### Changed
 
 - Use npm for extension and documentation development, CI, and releases.
+- Use Node.js 24 LTS for development, CI, and releases.
 - Upgrade the App Wizard template engine to EJS 7 and the extension compiler to TypeScript 6.
 
 ## [0.0.35] - 2026-11-19

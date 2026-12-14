@@ -118,8 +118,10 @@ Execution logs can be displayed by:
 ### Prerequisites
 
 - VS Code 1.101 or newer
-- Node.js 26.13.1 (the repository includes an `.nvmrc`)
-- npm 11.20.0, bundled with the pinned Node.js version
+- Node.js 24.24.0 LTS (pinned in `.nvmrc`)
+- npm 11.21.3, bundled with the pinned Node.js version
+
+The extension uses Node.js 22 type declarations to match the extension host in VS Code 1.101.
 
 The extension and documentation site each have their own `package-lock.json`. Run npm commands from the project you are working on.
 
