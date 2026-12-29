@@ -6,6 +6,12 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [0.0.38] - 2026-12-29
+
+### Fixed
+
+- Update semver to address CVE-2026-137201.
+
 ## [0.0.37] - 2026-12-14
 
 ### Fixed
