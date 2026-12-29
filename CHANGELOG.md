@@ -11,6 +11,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 ### Fixed
 
 - Update semver to address CVE-2026-137201.
+- Update parse5, domutils, and http-cache-semantics in the documentation build to address dependency vulnerabilities.
 
 ## [0.0.37] - 2026-12-14
 
